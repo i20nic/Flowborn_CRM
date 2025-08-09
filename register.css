@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap');
+
+body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background-color: #fff7e8;
+}
+
+.img {
+    position: fixed;
+    top: -50%;
+    left: -20%;
+}
+
+.img2 {
+    position: fixed;
+    bottom: -50%;
+    right: -20%;
+}
+
+
+
+.REGISTRATION {
+    color: #074a73;
+    margin: auto;
+    margin-inline: auto;
+    max-width: 350px;
+    margin-top: 70px;
+    background-color: #fff7e8(254, 234, 221);
+    padding: 20px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border-radius: 20px;
+    border: gray solid 1px;
+    box-shadow: gray 5px 5px 4px;
+}
+
+.REGISTER {
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.REGISTER > div {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.REGISTRATION button {
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: white;
+    background-color: #074a73;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+
+}
+
+.REGISTRATION button:hover {
+    background-color: #033554;
+}
+
+.REGISTER input {
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    background-color: #c9c7c7;
+    border: none;
+    border-radius: 4px;
+    color: #033554;
+    font-weight: 500;
+}
+
+.REGISTER button {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.REGISTER label {
+    font-size: 12px;
+    position: absolute;
+    margin: 5px;
+}
+
+.LOG a {
+    color: #074a73;
+    cursor: pointer;
+}
+
+.LOG a:hover {
+    color: #033554;
+}
+
+.LOG {
+    width: 100%;
+    text-align: center;
+    padding-top: 20px;
+    font-size: smaller;
+}
