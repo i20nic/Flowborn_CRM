@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <!-- Flowborn botanical illustration: stems, leaves, two blooms and a tulip -->
+  <g stroke="#A8B9A2" stroke-width="3" stroke-linecap="round">
+    <path d="M200 520C200 430 192 330 200 225"/>
+    <path d="M198 440C168 390 128 345 110 292"/>
+    <path d="M202 410C240 360 282 322 300 262"/>
+  </g>
+  <g fill="#A8B9A2">
+    <path d="M197 480C150 470 118 440 106 405C150 410 186 436 197 480Z" opacity=".9"/>
+    <path d="M203 455C252 450 282 424 294 392C250 394 214 418 203 455Z" opacity=".7"/>
+    <path d="M152 370C120 360 98 338 90 310C122 316 146 338 152 370Z" opacity=".75"/>
+    <path d="M262 336C292 336 314 320 325 296C296 296 271 312 262 336Z" opacity=".65"/>
+    <path d="M199 330C176 318 165 298 164 276C186 284 199 304 199 330Z" opacity=".55"/>
+  </g>
+  <!-- Main bloom -->
+  <g transform="translate(200 192)">
+    <g fill="#D98FA3" stroke="#244B3C" stroke-opacity=".35" stroke-width="2">
+      <ellipse cy="-32" rx="25" ry="36"/>
+      <ellipse cy="-32" rx="25" ry="36" transform="rotate(72)"/>
+      <ellipse cy="-32" rx="25" ry="36" transform="rotate(144)"/>
+      <ellipse cy="-32" rx="25" ry="36" transform="rotate(216)"/>
+      <ellipse cy="-32" rx="25" ry="36" transform="rotate(288)"/>
+    </g>
+    <g fill="#F6E6EA" opacity=".55">
+      <ellipse cy="-17" rx="11" ry="17" transform="rotate(36)"/>
+      <ellipse cy="-17" rx="11" ry="17" transform="rotate(108)"/>
+      <ellipse cy="-17" rx="11" ry="17" transform="rotate(180)"/>
+      <ellipse cy="-17" rx="11" ry="17" transform="rotate(252)"/>
+      <ellipse cy="-17" rx="11" ry="17" transform="rotate(324)"/>
+    </g>
+    <circle r="12" fill="#C6A46C"/>
+    <g fill="#244B3C" opacity=".35">
+      <circle cx="-4" cy="-3" r="1.6"/><circle cx="4" cy="-2" r="1.6"/><circle cx="0" cy="4" r="1.6"/>
+    </g>
+  </g>
+  <!-- Small bloom -->
+  <g transform="translate(110 282) scale(.58)">
+    <g fill="#F6E6EA" stroke="#D98FA3" stroke-width="3">
+      <ellipse cy="-30" rx="23" ry="33"/>
+      <ellipse cy="-30" rx="23" ry="33" transform="rotate(72)"/>
+      <ellipse cy="-30" rx="23" ry="33" transform="rotate(144)"/>
+      <ellipse cy="-30" rx="23" ry="33" transform="rotate(216)"/>
+      <ellipse cy="-30" rx="23" ry="33" transform="rotate(288)"/>
+    </g>
+    <circle r="12" fill="#C6A46C"/>
+  </g>
+  <!-- Tulip -->
+  <g transform="translate(300 258)">
+    <path d="M-24-8C-26-38-14-54 0-62C14-54 26-38 24-8C22 12-22 12-24-8Z" fill="#D98FA3"/>
+    <path d="M0-62C-8-44-10-22 0 6C10-22 8-44 0-62Z" fill="#F6E6EA" opacity=".5"/>
+    <path d="M-24-8C-26-38-14-54 0-62C14-54 26-38 24-8C22 12-22 12-24-8Z" stroke="#244B3C" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <!-- Gold accents -->
+  <g fill="#C6A46C" opacity=".7">
+    <circle cx="62" cy="200" r="3"/><circle cx="338" cy="168" r="2.5"/><circle cx="276" cy="96" r="2"/>
+    <circle cx="120" cy="110" r="2"/><circle cx="352" cy="360" r="2.5"/><circle cx="48" cy="388" r="2"/>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+# Private files (payment proofs). Served only through admin/payment_proof.php.
+Require all denied

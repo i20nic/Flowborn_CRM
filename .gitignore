@@ -1,0 +1,10 @@
+# Database backups contain password hashes and customer data
+database/backups/
+
+# Uploaded files (product images, avatars, logo) and private payment proofs
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+storage/*
+!storage/.htaccess
+!storage/index.html
