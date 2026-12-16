@@ -82,32 +82,57 @@
   if (sidebar) window.addEventListener('resize', function () { setWidth(savedW()); });
 
   if (resizer) {
-    var dragging = false, pending = null;
-    var apply = function () {
+    /* Dragging: at most one width change per display frame, written straight onto the grid and the handle.
+       (Changing --sidebar-w on <html> during the drag would make every element on the page recalculate its
+       style each frame, because custom properties inherit; it is committed once, when the drag ends.) */
+    var shell = $('.admin-shell');
+    var dragging = false, pending = null, frame = 0, grab = 0;
+    var paint = function (w) {
+      if (w === null) { shell.style.gridTemplateColumns = ''; resizer.style.left = ''; return; }   // collapsed: CSS rail rules
+      shell.style.gridTemplateColumns = w + 'px minmax(0, 1fr)';
+      resizer.style.left = (w - 5) + 'px';
+    };
+    var applyDrag = function () {
+      frame = 0;
       var x = pending; pending = null;
       if (x === null) return;
-      if (x < COLLAPSE_AT) { if (!isCollapsed()) setCollapsed(true); }
-      else { if (isCollapsed()) setCollapsed(false); setWidth(x); }
+      if (x < COLLAPSE_AT) { if (!isCollapsed()) { root.classList.add('sidebar-collapsed'); paint(null); } }
+      else {
+        if (isCollapsed()) root.classList.remove('sidebar-collapsed');
+        var w = clampW(x);
+        if (w !== width || !shell.style.gridTemplateColumns) { width = w; paint(w); }
+      }
     };
     var stop = function () {
       if (!dragging) return;
-      apply();                                        // flush a move still waiting for the next frame
-      dragging = false; root.classList.remove('sidebar-resizing'); remember(); fitBrand();
+      if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
+      applyDrag();                                      // flush a move still waiting for the next frame
+      dragging = false;
+      setWidth(width);                                // commit: --sidebar-w on <html>, aria values
+      paint(null);
+      void shell.offsetWidth;                         // settle the final width while transitions are still off, so
+      root.classList.remove('sidebar-resizing');      // ending a quick flick never animates back from the old width
+      syncControls(); remember(); fitBrand();
     };
     resizer.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !shell) return;
       e.preventDefault();
+      // Keep the pointer where it grabbed the handle, so the edge does not jump to the cursor on the first move.
+      grab = Math.max(-10, Math.min(10, e.clientX - (isCollapsed() ? 76 : width)));
       dragging = true; root.classList.add('sidebar-resizing'); hideTip();
-      try { resizer.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety; dragging still works */ }
+      if (!isCollapsed()) paint(width);
+      try { resizer.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety; the window listeners still follow */ }
     });
-    // Listen on the window so a fast drag that leaves the thin handle still follows the pointer.
+    // Listen on the window (plus pointer capture) so a fast drag that leaves the thin handle, or the window, still follows.
     window.addEventListener('pointermove', function (e) {
       if (!dragging) return;
-      if (pending === null) window.requestAnimationFrame(apply);
-      pending = e.clientX;                           // the sidebar starts at x = 0, so its width is the pointer position
+      if (e.buttons === 0 && e.pointerType === 'mouse') { stop(); return; }   // button released outside the window
+      pending = e.clientX - grab;                    // the sidebar starts at x = 0, so its width is the pointer position
+      if (!frame) frame = window.requestAnimationFrame(applyDrag);
     });
     window.addEventListener('pointerup', stop);
     window.addEventListener('pointercancel', stop);
+    resizer.addEventListener('lostpointercapture', stop);
     window.addEventListener('blur', stop);
     resizer.addEventListener('dblclick', function () { setCollapsed(false); setWidth(DEFAULT_W); remember(); });
     resizer.addEventListener('keydown', function (e) {
@@ -123,17 +148,27 @@
   }
 
   // Show the shop name only when it fits completely (never cut off); its tooltip covers the hidden case.
+  // The name's room only grows with the sidebar, so once a width is known to fit (or not), wider (or narrower)
+  // widths need no measuring: a drag only measures near the cut-off instead of forcing a layout every frame.
   var brandName = sidebar ? $('.sidebar__brand .brand__name', sidebar) : null;
+  var fitsFrom = Infinity, cutUpTo = -1;
   function fitBrand() {
-    if (!brandName) return;
+    if (!brandName || (wide.matches && isCollapsed())) return;   // the rail hides the name anyway
+    var w = Math.round(sidebar.getBoundingClientRect().width), cache = wide.matches;   // the phone drawer: always measure
+    if (cache && w >= fitsFrom) { sidebar.classList.remove('is-name-hidden'); return; }
+    if (cache && w <= cutUpTo) { sidebar.classList.add('is-name-hidden'); return; }
     sidebar.classList.remove('is-name-hidden');
-    if (brandName.scrollWidth > brandName.clientWidth + 1) sidebar.classList.add('is-name-hidden');
+    var cut = brandName.scrollWidth > brandName.clientWidth + 1;
+    if (cut) sidebar.classList.add('is-name-hidden');
+    if (cache) { if (cut) cutUpTo = Math.max(cutUpTo, w); else fitsFrom = Math.min(fitsFrom, w); }
   }
+  function refitBrand() { fitsFrom = Infinity; cutUpTo = -1; fitBrand(); }   // after fonts load or the layout changes
   if (sidebar) {
     setWidth(width);
     fitBrand();
     if (window.ResizeObserver) new ResizeObserver(fitBrand).observe(sidebar);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitBrand);
+    if (wide.addEventListener) wide.addEventListener('change', refitBrand); else if (wide.addListener) wide.addListener(refitBrand);
   }
 
   // Tooltips: on the icon rail, and for any label that is not fully visible. Visual only (aria-hidden):
@@ -344,6 +379,7 @@
      search box keeps focus. Links to "?…" inside the form or a live region (status chips, pagination,
      presets, Reset) load the same way. The address bar is updated, so refresh, back and shared links work.
      Any failure (e.g. an expired session) falls back to a normal page load. */
+  (function () {   // own scope: its helper names (apply, load, swap…) must not clash with the code above
   var liveForm = $('form[data-live-filter]');
   if (liveForm && window.fetch && window.DOMParser && window.URLSearchParams && window.history && history.pushState) {
     $$('[data-filter-submit]', liveForm).forEach(function (b) { b.hidden = true; });
@@ -446,4 +482,5 @@
     });
     window.addEventListener('popstate', function () { load(currentUrl(), null); });
   }
+  })();
 })();

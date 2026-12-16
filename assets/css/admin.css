@@ -196,7 +196,9 @@ body.drawer-open { overflow: hidden; }
   .dash-grid__wide { grid-column: 1 / -1; }
 }
 .chart-note { margin: calc(-1 * var(--space-3)) 0 var(--space-4); font-size: var(--fs-sm); }
-.chart-box { position: relative; height: 300px; }
+/* overflow: the canvas keeps its old pixel size for a frame until Chart.js resizes it (e.g. while the sidebar is
+   dragged quickly); clipping it here stops that frame from flashing a horizontal scrollbar. */
+.chart-box { position: relative; height: 300px; overflow: hidden; }
 .segmented { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--ivory); border: 1px solid var(--border); }
 .segmented__item { padding: 6px 14px; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); text-decoration: none; }
 .segmented__item:hover { color: var(--forest); }
