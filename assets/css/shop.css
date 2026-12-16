@@ -92,8 +92,10 @@ body.shop { background: var(--ivory); }
 @media (min-width: 640px) { .catalog .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .product-card { position: relative; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
 .product-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
-.product-card__media { display: block; aspect-ratio: 4 / 5; background: var(--blush); }
-.product-card__media img { width: 100%; height: 100%; object-fit: cover; }
+/* overflow: hidden is what makes aspect-ratio hold: with visible overflow, a photo taller than 4:5 would
+   stretch the frame (the box may not be shorter than its content), making that card taller than the rest. */
+.product-card__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--blush); }
+.product-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .product-card__placeholder { display: grid; place-content: center; height: 100%; color: var(--rose); }
 .product-card__badge { position: absolute; top: var(--space-3); left: var(--space-3); }
 .product-card__body { padding: var(--space-3) var(--space-4) var(--space-4); }

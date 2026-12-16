@@ -45,6 +45,13 @@ function url(string $path = ''): string
     return APP_PREFIX . ltrim($path, '/');
 }
 
+/** URL of a stylesheet or script, versioned by its modification time so browsers fetch it again after a change. */
+function asset(string $path): string
+{
+    $file = APP_ROOT . '/' . ltrim($path, '/');
+    return url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
 /** Escape a value for HTML output. */
 function e($value): string
 {

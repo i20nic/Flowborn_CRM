@@ -14,7 +14,7 @@ $page_title = 'Log in';
 <html lang="en">
 <head>
   <?php include __DIR__ . '/includes/head.php'; ?>
-  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="<?= e(asset('assets/css/auth.css')) ?>">
 </head>
 
 <body>
@@ -73,6 +73,6 @@ $page_title = 'Log in';
     </main>
   </div>
 
-  <script src="assets/js/flowborn.js" defer></script>
+  <script src="<?= e(asset('assets/js/flowborn.js')) ?>" defer></script>
 </body>
 </html>

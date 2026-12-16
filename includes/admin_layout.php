@@ -63,7 +63,7 @@ function admin_header(string $title, string $active, array $opts = []): void
 <html lang="en">
 <head>
 <?php include APP_ROOT . '/includes/head.php'; ?>
-<link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
 <script>/* Apply the saved sidebar state and width before first paint (no flash). No saved choice: rail on tablets.
    Width limits match admin.js (200px to 420px, leaving at least 480px for the page). */
 (function () { var s = null, w = 0, d = document.documentElement;
@@ -141,10 +141,10 @@ function admin_footer(array $scripts = []): void
   </div>
 </div>
 <?php foreach ($scripts as $src): ?>
-<script src="<?= e(url($src)) ?>"></script>
+<script src="<?= e(asset($src)) ?>"></script>
 <?php endforeach; ?>
-<script src="<?= e(url('assets/js/flowborn.js')) ?>"></script>
-<script src="<?= e(url('assets/js/admin.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/flowborn.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/admin.js')) ?>"></script>
 </body>
 </html>
     <?php

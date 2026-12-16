@@ -26,7 +26,7 @@ $page_title = 'Set your password';
 <html lang="en">
 <head>
   <?php include APP_ROOT . '/includes/head.php'; ?>
-  <link rel="stylesheet" href="<?= e(url('assets/css/auth.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset('assets/css/auth.css')) ?>">
 </head>
 <body>
   <div class="auth-layout">
@@ -57,6 +57,6 @@ $page_title = 'Set your password';
       </div>
     </main>
   </div>
-  <script src="<?= e(url('assets/js/flowborn.js')) ?>" defer></script>
+  <script src="<?= e(asset('assets/js/flowborn.js')) ?>" defer></script>
 </body>
 </html>

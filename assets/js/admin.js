@@ -289,14 +289,24 @@
   $$('input[type="file"][data-preview]').forEach(function (input) {
     var box = document.getElementById(input.getAttribute('data-preview'));
     if (!box) return;
+    // A file that will be refused on saving gets a note instead of a broken thumbnail. (The server still checks
+    // every file; this only tells the user sooner.)
+    var note = function (file, why) {
+      var p = document.createElement('p');
+      p.className = 'image-preview__note';
+      p.textContent = file.name + ': ' + why;
+      box.appendChild(p);
+    };
     input.addEventListener('change', function () {
       box.innerHTML = '';
       Array.prototype.slice.call(input.files || [], 0, 8).forEach(function (file) {
-        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { note(file, 'choose a JPG, PNG or WebP image.'); return; }
+        if (file.size > 5 * 1024 * 1024) { note(file, 'larger than 5 MB.'); return; }
         var img = document.createElement('img');
         img.alt = '';
         img.src = URL.createObjectURL(file);
         img.onload = function () { URL.revokeObjectURL(img.src); };
+        img.onerror = function () { URL.revokeObjectURL(img.src); img.remove(); note(file, 'this file is not a readable image.'); };
         box.appendChild(img);
       });
     });

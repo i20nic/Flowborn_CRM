@@ -115,7 +115,7 @@ function shop_header(string $title, string $active = '', string $description = '
 <head>
 <?php include APP_ROOT . '/includes/head.php'; ?>
 <meta name="description" content="<?= e($description !== '' ? $description : setting('shop_tagline', 'Fresh flowers, thoughtfully arranged')) ?>">
-<link rel="stylesheet" href="<?= e(url('assets/css/shop.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('assets/css/shop.css')) ?>">
 </head>
 <body class="shop">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -188,9 +188,9 @@ function shop_footer(): void
     <a href="<?= e(url('log_in.php')) ?>">Staff sign-in</a>
   </div>
 </footer>
-<script src="<?= e(url('assets/js/flowborn.js')) ?>"></script>
-<script src="<?= e(url('assets/js/admin.js')) ?>"></script>
-<script src="<?= e(url('assets/js/shop.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/flowborn.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/admin.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/shop.js')) ?>"></script>
 </body>
 </html>
     <?php
